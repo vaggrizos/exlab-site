@@ -19,9 +19,11 @@ A bilingual (EN / EL) site for Azure and Microsoft 365. Plain HTML and CSS: no b
 | `assets/site.js` | Core script on every page: language switch, animations, speed tricks |
 | `assets/feeds.js` | Shows the news and the status board |
 | `staticwebapp.config.json` | Caching rules when hosted on Azure Static Web Apps |
-| `data/linkedin/*.csv` | Your jobs and certifications, from LinkedIn's data export |
-| `scripts/update_profile.py` | Rebuilds the career path, certifications and "years in IT" from those files |
-| `.github/workflows/profile.yml` | Runs it when you upload new LinkedIn files, and monthly |
+| `data/linkedin/Positions.csv` | Your jobs, from LinkedIn's data export |
+| `scripts/update_profile.py` | Rebuilds the career path and "years in IT" from that file |
+| `.github/workflows/profile.yml` | Runs it when you upload a new Positions.csv, and monthly |
+| `scripts/update_certs.py` | Updates the certifications list from your Microsoft Learn transcript |
+| `.github/workflows/certs.yml` | Runs it every Monday (or by hand after an exam) |
 | `scripts/check_links.py` | Finds broken links and links that quietly moved |
 | `.github/workflows/links.yml` | Runs the link check monthly and opens a GitHub issue if needed |
 | `assets/style.css` | All styling |
@@ -31,7 +33,6 @@ A bilingual (EN / EL) site for Azure and Microsoft 365. Plain HTML and CSS: no b
 
 Search for these placeholders and replace them:
 - Replace `assets/me.jpg` with a larger photo (400×400 or bigger) for a sharper avatar.
-- `your-github`, `your-learn-profile` (social links)
 - `hello@exlab.gr` (set up this mailbox, or use your own address)
 - The numbers in the **stats** block. Update them as you publish.
 
@@ -92,19 +93,28 @@ Microsoft only shows these to tenant admins, so the site needs read-only access 
 
 The next run then adds service tiles and incidents (e.g. "Users in Europe can't join Teams meetings") to the news page. Without these secrets, that part simply stays hidden.
 
-## Updating your career & certifications from LinkedIn
+## Certifications: automatic from Microsoft Learn
 
-LinkedIn doesn't let websites read your jobs or certifications, and copying profile pages automatically breaks its rules. So the site uses LinkedIn's official data export:
+`scripts/update_certs.py` reads your **Microsoft Learn transcript** (shared via a link) and rebuilds the certifications list and the certifications count. Learn shows a new certification the day you pass, and knows the real expiry dates (hover a certification on the site to see "Valid until").
 
-1. LinkedIn → **Settings → Data privacy → Get a copy of your data**. Choose the smaller option with **Positions** and **Certifications** and click **Request archive**.
+- `certs.yml` runs every Monday. After passing an exam, run **Actions → Update certifications from Microsoft Learn → Run workflow** to show it at once.
+- It needs the repository secret `LEARN_SHARE_ID`: the last part of your transcript share link (Learn → Profile → Transcript → Share link). It's a secret so the link isn't published in this public repo, because the transcript also contains your e-mail address.
+- If you stop sharing the transcript, the workflow fails and the site keeps the last list.
+- Locally: `$env:LEARN_SHARE_ID = "<id>"; py scripts/update_certs.py`
+
+## Updating your career from LinkedIn
+
+LinkedIn doesn't let websites read your jobs, and copying profile pages automatically breaks its rules. So the site uses LinkedIn's official data export:
+
+1. LinkedIn → **Settings → Data privacy → Get a copy of your data**. Choose the smaller option with **Positions** and click **Request archive**.
 2. LinkedIn emails you a link (usually within minutes). Download the ZIP.
 3. Then either:
    - on your PC: `py scripts/update_profile.py "C:\Users\you\Downloads\Basic_LinkedInDataExport_....zip"`, or
-   - on GitHub: open `data/linkedin/`, choose **Add file → Upload files**, and upload **only** `Positions.csv` and `Certifications.csv`. The workflow rebuilds the page automatically.
+   - on GitHub: open `data/linkedin/`, choose **Add file → Upload files**, and upload **only** `Positions.csv`. The workflow rebuilds the page automatically.
 
 ⚠️ **Never upload the whole ZIP.** It can contain your messages and contacts. `.gitignore` blocks ZIP files as a safety net.
 
-Don't edit the career path or certificates in `index.html` by hand: anything between the `<!-- linkedin:... -->` markers is overwritten. On the 1st of every month the workflow also refreshes "years in IT" and the job durations.
+Don't edit the career path or certifications in `index.html` by hand: anything between the `<!-- linkedin:... -->` and `<!-- learn:... -->` markers is overwritten. On the 1st of every month the workflow also refreshes "years in IT" and the job durations.
 
 ## Speed rules (keep the site fast)
 

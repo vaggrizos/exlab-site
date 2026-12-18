@@ -1,22 +1,22 @@
-"""Rebuild the career path, certifications and "years in IT" on the home page
-from your LinkedIn data export.
+"""Rebuild the career path and "years in IT" on the home page from your LinkedIn data export.
+(Certifications come from Microsoft Learn instead: see scripts/update_certs.py.)
 
-Why an export? LinkedIn does not let websites read your jobs or certifications
-(its API only shares name, photo and email), and copying profile pages
-automatically is against LinkedIn's rules. The official export is the safe way.
+Why an export? LinkedIn does not let websites read your jobs (its API only shares
+name, photo and email), and copying profile pages automatically is against
+LinkedIn's rules. The official export is the safe way.
 
-HOW TO UPDATE (after you change something on LinkedIn):
+HOW TO UPDATE (after you change a job on LinkedIn):
   1. LinkedIn → Settings → Data privacy → "Get a copy of your data"
-     → pick "Positions" and "Certifications" (the small, fast option) → Request archive.
+     → pick "Positions" (the small, fast option) → Request archive.
   2. When LinkedIn emails you, download the ZIP.
   3. Either
        a) run:  py scripts/update_profile.py "C:/Users/you/Downloads/Basic_LinkedInDataExport.zip"
-          (it copies ONLY Positions.csv and Certifications.csv out of the ZIP), or
-       b) upload just those two files to data/linkedin/ on GitHub. The
+          (it copies ONLY Positions.csv out of the ZIP), or
+       b) upload just Positions.csv to data/linkedin/ on GitHub. The
           "Update profile from LinkedIn" workflow then rebuilds the page by itself.
   ⚠ Never upload the whole ZIP: it can contain your messages and contacts.
 
-Run without arguments to rebuild from the files already in data/linkedin/.
+Run without arguments to rebuild from the file already in data/linkedin/.
 """
 import csv
 import html
@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "linkedin"
 PAGE = ROOT / "index.html"
-WANTED = ("Positions.csv", "Certifications.csv")
+WANTED = ("Positions.csv",)
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MONTHS_EL = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"]
@@ -38,7 +38,7 @@ MONTHS_EL = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιο
 
 # ---------------------------------------------------------------- reading
 def import_zip(zip_path):
-    """Copy only the two files we need out of LinkedIn's export ZIP."""
+    """Copy only the file we need out of LinkedIn's export ZIP."""
     DATA.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zip_path) as z:
         for name in z.namelist():
@@ -48,7 +48,7 @@ def import_zip(zip_path):
                 print(f"Copied {base} from the export")
     missing = [w for w in WANTED if not (DATA / w).exists()]
     if missing:
-        raise SystemExit(f"The ZIP did not contain {', '.join(missing)}. Did you include Positions and Certifications in the export?")
+        raise SystemExit(f"The ZIP did not contain {', '.join(missing)}. Did you include Positions in the export?")
 
 
 def read_csv(name):
@@ -100,18 +100,6 @@ def duration(start, end):
     return bi(en, el)
 
 
-def short_cert(name):
-    return re.sub(r"^Microsoft( 365)? Certified:\s*", "", name).strip()
-
-
-def cert_rank(name):
-    n = name.lower()
-    for i, key in enumerate(("expert", "specialty", "associate")):
-        if key in n:
-            return i
-    return 4 if "fundamentals" in n else 3
-
-
 # ---------------------------------------------------------------- building
 def build_career(positions, today):
     rows = []
@@ -133,25 +121,6 @@ def build_career(positions, today):
             f'<h3>{esc(p.get("Title", ""))}</h3><p>{esc(p.get("Company Name", ""))}</p></div>')
     first = min((r[0] for r in rows), default=None)
     return "\n".join(out), first
-
-
-def build_certs(certs):
-    rows = []
-    for c in certs:
-        name = c.get("Name", "")
-        if not name:
-            continue
-        start = parse_month(c.get("Started On"))
-        rows.append((cert_rank(name), -(start[0] * 12 + start[1]) if start else 0, name, start, c))
-    rows.sort()
-    out = []
-    for _, _, name, start, c in rows:
-        label = esc(short_cert(name))
-        url = c.get("Url", "")
-        title = f'<a href="{esc(url)}" target="_blank" rel="noopener">{label}</a>' if url.startswith("http") else label
-        out.append(f'      <li><b>{title}</b><span>{start[0] if start else ""}</span></li>')
-    ms = sum(1 for c in certs if "microsoft" in (c.get("Authority", "") + c.get("Name", "")).lower())
-    return "\n".join(out), ms
 
 
 def replace_block(page, tag, content):
@@ -177,24 +146,21 @@ def main():
     if len(sys.argv) > 1:
         import_zip(sys.argv[1])
 
-    positions, certs = read_csv("Positions.csv"), read_csv("Certifications.csv")
+    positions = read_csv("Positions.csv")
     if not positions:
         raise SystemExit("No positions found in data/linkedin/Positions.csv")
 
     today = (date.today().year, date.today().month)
     career_html, first = build_career(positions, today)
-    certs_html, ms_count = build_certs(certs)
     years_it = (today[0] - first[0]) - (1 if today[1] < first[1] else 0)
 
     page = PAGE.read_text(encoding="utf-8")
     page = replace_block(page, "career", career_html)
-    if certs:
-        page = replace_block(page, "certs", certs_html)
-        page = set_stat(page, "stat-certs", ms_count)
+    # Certifications now come from Microsoft Learn (scripts/update_certs.py), not LinkedIn.
     page = set_stat(page, "stat-it", years_it, "+")
     PAGE.write_text(page, encoding="utf-8")
-    print(f"Updated index.html: {len(positions)} positions, {len(certs)} certifications "
-          f"({ms_count} Microsoft), {years_it}+ years in IT (since {MONTHS[first[1]-1]} {first[0]}).")
+    print(f"Updated index.html: {len(positions)} positions, "
+          f"{years_it}+ years in IT (since {MONTHS[first[1]-1]} {first[0]}).")
 
 
 if __name__ == "__main__":

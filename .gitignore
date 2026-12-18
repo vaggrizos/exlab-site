@@ -1,7 +1,6 @@
 # Never publish the full LinkedIn export: it can contain messages and contacts.
-# Only data/linkedin/Positions.csv and data/linkedin/Certifications.csv belong in the repo.
+# Only data/linkedin/Positions.csv belongs in the repo.
 *.zip
 data/linkedin/*
 !data/linkedin/Positions.csv
-!data/linkedin/Certifications.csv
 __pycache__/
