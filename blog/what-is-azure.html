@@ -27,7 +27,7 @@
     <a class="logo" href="../index.html">ex<span>lab</span></a>
     <nav>
       <a href="../index.html#blog">← Blog</a>
-      <button class="lang-btn" onclick="toggleLang()" aria-label="Switch language">
+      <button class="lang-btn" type="button" aria-label="Switch language">
         <span lang="en">ΕΛ</span><span lang="el">EN</span>
       </button>
     </nav>
@@ -257,6 +257,8 @@
     <button data-a="b"><span lang="en">B) Delete its resource group (the whole box)</span><span lang="el">Β) Σβήνω το resource group του (όλο το κουτί)</span></button>
     <button data-a="c"><span lang="en">C) Turn off my laptop</span><span lang="el">Γ) Κλείνω το laptop μου</span></button>
     <p class="answer"></p>
+    <template class="quiz-ok"><span lang="en">✅ Correct! Delete the box and everything inside goes with it.</span><span lang="el">✅ Σωστά! Σβήνεις το κουτί και φεύγουν όλα όσα έχει μέσα.</span></template>
+    <template class="quiz-no"><span lang="en">❌ Not quite, try again!</span><span lang="el">❌ Όχι ακριβώς, δοκίμασε ξανά!</span></template>
   </div>
 
   <!-- SOURCES: official Microsoft documentation this guide is based on.
@@ -292,21 +294,5 @@
   <div class="wrap">© <span id="year">2026</span> exlab.gr</div>
 </footer>
 
-<script>
-  // Mini quiz
-  document.querySelectorAll(".quiz").forEach(function (q) {
-    var ans = q.querySelector(".answer");
-    q.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (!b) return;
-      var ok = b.getAttribute("data-a") === q.getAttribute("data-correct");
-      q.querySelectorAll("button").forEach(function (x) { x.classList.remove("right", "wrong"); });
-      b.classList.add(ok ? "right" : "wrong");
-      ans.innerHTML = ok
-        ? '<span lang="en">✅ Correct! Delete the box and everything inside goes with it.</span><span lang="el">✅ Σωστά! Σβήνεις το κουτί και φεύγουν όλα όσα έχει μέσα.</span>'
-        : '<span lang="en">❌ Not quite, try again!</span><span lang="el">❌ Όχι ακριβώς, δοκίμασε ξανά!</span>';
-    });
-  });
-</script>
 </body>
 </html>

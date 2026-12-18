@@ -82,6 +82,22 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // Language button and mini quizzes (no inline scripts, so the site can use a strict Content-Security-Policy)
+    [].forEach.call(document.querySelectorAll(".lang-btn"), function (b) { b.addEventListener("click", window.toggleLang); });
+    [].forEach.call(document.querySelectorAll(".quiz"), function (q) {
+      var ans = q.querySelector(".answer"), ok = q.querySelector("template.quiz-ok"), no = q.querySelector("template.quiz-no");
+      q.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b || !ans) return;
+        var right = b.getAttribute("data-a") === q.getAttribute("data-correct");
+        [].forEach.call(q.querySelectorAll("button"), function (x) { x.classList.remove("right", "wrong"); });
+        b.classList.add(right ? "right" : "wrong");
+        var tpl = right ? ok : no;
+        ans.textContent = "";
+        if (tpl) ans.appendChild(tpl.content.cloneNode(true));
+      });
+    });
+
     var y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
 
