@@ -5,26 +5,6 @@
   },
   "routes": [
     {
-      "route": "/scripts/*",
-      "statusCode": 404
-    },
-    {
-      "route": "/data/*",
-      "statusCode": 404
-    },
-    {
-      "route": "/README.md",
-      "statusCode": 404
-    },
-    {
-      "route": "/CNAME",
-      "statusCode": 404
-    },
-    {
-      "route": "/.gitignore",
-      "statusCode": 404
-    },
-    {
       "route": "/assets/*.json",
       "headers": {
         "Cache-Control": "public, max-age=300, must-revalidate"

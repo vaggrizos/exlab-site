@@ -144,7 +144,7 @@ How deploys work:
 - `deploy.yml` publishes on every push to `main` (except README/scripts/data-only changes).
 - `news.yml`, `status.yml` and `profile.yml` call `deploy.yml` themselves, but only when they
   committed new data. (Commits made by GitHub's own token never start a push-triggered run.)
-- `staticwebapp.config.json` hides `scripts/`, `data/` and `README.md` from the live site.
+- `deploy.yml` uploads only the website files; `scripts/`, `data/` and `README.md` stay in GitHub and never reach Azure.
 - The `CNAME` file is only for GitHub Pages; Azure ignores it.
 
 Then write a blog post about how you did it. That's your second piece of content.
