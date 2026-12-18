@@ -1,0 +1,50 @@
+name: Check Azure & Microsoft 365 status
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may delay scheduled runs a few minutes)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status
+  cancel-in-progress: false
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check status
+        env:
+          # Optional: Microsoft 365 business services (Teams, Exchange, SharePoint...).
+          # Add these as repository secrets to turn it on. See README.
+          M365_TENANT_ID: ${{ secrets.M365_TENANT_ID }}
+          M365_CLIENT_ID: ${{ secrets.M365_CLIENT_ID }}
+          M365_CLIENT_SECRET: ${{ secrets.M365_CLIENT_SECRET }}
+        run: python scripts/fetch_status.py
+      - name: Commit only if the status changed
+        id: commit
+        run: |
+          git config user.name "exlab-bot"
+          git config user.email "exlab-bot@users.noreply.github.com"
+          git add assets/status.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Status update"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # Publish the new data to the live site (only when something changed).
+  deploy:
+    needs: status
+    if: needs.status.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

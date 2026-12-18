@@ -1,0 +1,30 @@
+name: Monthly link check
+
+on:
+  schedule:
+    - cron: "0 7 1 * *"   # 1st of every month, 09:00 Greek time
+  workflow_dispatch:        # run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check links
+        id: check
+        continue-on-error: true
+        run: python scripts/check_links.py --md link-report.md
+      - name: Open an issue if something needs fixing
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Link check: links to fix ($(date +'%B %Y'))"
+          gh issue create --title "$title" --body-file link-report.md

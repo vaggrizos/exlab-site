@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azure News &amp; Status — exlab</title>
+  <meta name="description" content="The latest Azure and Microsoft 365 updates, new features, previews and retirements, refreshed daily on exlab.gr.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233aa0ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%238b6cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b1020%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Segoe UI,Arial%22 font-size=%2230%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22url(%23g)%22%3Eex%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/status.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="assets/news.json" as="fetch" crossorigin="anonymous">
+  <script src="assets/site.js"></script>
+  <script src="assets/feeds.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">ex<span>lab</span></a>
+    <nav>
+      <a href="index.html"><span lang="en">Home</span><span lang="el">Αρχική</span></a>
+      <a href="index.html#blog">Blog</a>
+      <button class="lang-btn" onclick="toggleLang()" aria-label="Switch language">
+        <span lang="en">ΕΛ</span><span lang="el">EN</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:24px">
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow">⚡ <span lang="en">Updated daily</span><span lang="el">Ενημέρωση κάθε μέρα</span></div>
+    <h1>
+      <span lang="en">Azure <span class="grad">News</span></span>
+      <span lang="el">Νέα <span class="grad">Azure</span></span>
+    </h1>
+    <p class="lead">
+      <span lang="en">Is Azure or Microsoft 365 down? Live service status, recent outages by region, and every new feature, preview and retirement, all in one place.</span>
+      <span lang="el">Έχει πρόβλημα το Azure ή το Microsoft 365; Κατάσταση υπηρεσιών, πρόσφατες διακοπές ανά region και κάθε νέα δυνατότητα, preview και απόσυρση, όλα σε ένα σημείο.</span>
+    </p>
+    <p class="meta"><span class="live-dot"></span><span data-news-updated></span></p>
+  </div>
+</section>
+
+<section style="padding-top:12px" id="status">
+  <div class="wrap">
+    <h2 class="reveal"><span lang="en">🚦 Service status &amp; outages</span><span lang="el">🚦 Κατάσταση υπηρεσιών &amp; διακοπές</span></h2>
+    <div style="margin-top:28px" data-status="full"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 class="reveal" style="margin-bottom:28px"><span lang="en">📢 Announcements</span><span lang="el">📢 Ανακοινώσεις</span></h2>
+    <div class="news-grid" data-news data-filters="true"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © <span id="year">2026</span> exlab.gr
+    <div class="disclaimer">
+      <span lang="en">Headlines, summaries and status come from Microsoft's public feeds (Azure Updates, Azure Blog, Microsoft 365 Blog, Azure Status, Microsoft 365 Status). exlab is an independent community project, not affiliated with or endorsed by Microsoft.</span>
+      <span lang="el">Οι τίτλοι, οι περιλήψεις και η κατάσταση προέρχονται από τα δημόσια feeds της Microsoft (Azure Updates, Azure Blog, Microsoft 365 Blog, Azure Status, Microsoft 365 Status). Το exlab είναι ανεξάρτητο community project και δεν συνδέεται με τη Microsoft.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

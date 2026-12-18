@@ -1,0 +1,49 @@
+name: Deploy to Azure Static Web Apps
+
+# Publishes the site to Azure Static Web Apps (Free plan).
+# Needs one repository secret: AZURE_STATIC_WEB_APPS_API_TOKEN
+# (Azure portal → your Static Web App → Overview → "Manage deployment token").
+#
+# Runs:
+#  - when you push changes to main
+#  - by hand from the Actions tab
+#  - from the news / status / profile workflows after they commit new data
+#    (their commits use GitHub's own token, which never starts a "push" run,
+#    so they call this workflow directly instead)
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "data/**"
+      - "scripts/**"
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      AZURE_STATIC_WEB_APPS_API_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Always the newest main, so data a workflow has just committed is included.
+          ref: main
+      - name: Upload to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: "/"
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true

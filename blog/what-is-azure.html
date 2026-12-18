@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What is Azure? Build your first cloud "home" — exlab</title>
+  <meta name="description" content="A beginner guide to Microsoft Azure explained so simply a 10-year-old understands it: the cloud, subscriptions, resource groups, tags and budgets, with pictures.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233aa0ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%238b6cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b1020%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Segoe UI,Arial%22 font-size=%2230%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22url(%23g)%22%3Eex%3C/text%3E%3C/svg%3E">
+  <script src="../assets/site.js"></script>
+  <style>
+    /* colours used inside the drawings */
+    .ill text { font-family: "Segoe UI", system-ui, sans-serif; fill: #e8ecf8; }
+    .ill .small { font-size: 13px; fill: #9aa6c8; }
+    .quiz button { font: inherit; cursor: pointer; display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); transition: transform .2s, border-color .2s, background .2s; }
+    .quiz button:hover { transform: translateX(6px); border-color: var(--accent); }
+    .quiz button.right { background: rgba(72,199,142,.18); border-color: #48c78e; }
+    .quiz button.wrong { background: rgba(255,99,99,.15); border-color: #ff7a7a; animation: shake .4s; }
+    .quiz .answer { min-height: 1.6em; color: var(--muted); }
+    @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  </style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../index.html">ex<span>lab</span></a>
+    <nav>
+      <a href="../index.html#blog">← Blog</a>
+      <button class="lang-btn" onclick="toggleLang()" aria-label="Switch language">
+        <span lang="en">ΕΛ</span><span lang="el">EN</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- TEMPLATE: copy this file for every new guide. Keep the same recipe:
+     one simple idea per section · a real-life comparison (the 🧒 box) · a picture · numbered steps · a mini quiz
+     · a "Sources & further reading" box at the end (Microsoft Learn links WITHOUT /en-us/, plus your own notes),
+       and update its "Links last checked" date whenever you review the guide. -->
+<article class="post">
+  <span class="level">Beginner</span> <span class="tag">Azure</span>
+  <h1>
+    <span lang="en">What is Azure? Build your first cloud "home" 🏠</span>
+    <span lang="el">Τι είναι το Azure; Φτιάξε το πρώτο σου «σπίτι» στο cloud 🏠</span>
+  </h1>
+  <p class="meta">Vangelis Rizos · December 2026 · 6 min ·
+    <span lang="en">No experience needed</span><span lang="el">Δεν χρειάζεται εμπειρία</span></p>
+
+  <p>
+    <span lang="en">You've probably heard people say "it's in the cloud". In this guide you'll find out what that really means, and by the end you'll have built your very first space in Microsoft Azure. No coding, just clicking. Let's go!</span>
+    <span lang="el">Σίγουρα έχεις ακούσει κάποιον να λέει «είναι στο cloud». Σε αυτόν τον οδηγό θα μάθεις τι σημαίνει πραγματικά, και στο τέλος θα έχεις φτιάξει τον πρώτο σου χώρο στο Microsoft Azure. Χωρίς κώδικα, μόνο με κλικ. Πάμε!</span>
+  </p>
+
+  <!-- 1. THE CLOUD -->
+  <h2><span lang="en">1. What is "the cloud"?</span><span lang="el">1. Τι είναι το «cloud»;</span></h2>
+  <div class="eli10">
+    <div class="emoji">🧒</div>
+    <p>
+      <span lang="en"><b>Think of it like this:</b> instead of buying a huge, expensive computer and keeping it in your bedroom, you <b>borrow</b> a piece of a giant computer that lives in a big building far away. You use it over the internet and you only pay for the time you use it, just like a bike you rent in the park.</span>
+      <span lang="el"><b>Σκέψου το έτσι:</b> αντί να αγοράσεις έναν τεράστιο, ακριβό υπολογιστή και να τον έχεις στο δωμάτιό σου, <b>δανείζεσαι</b> ένα κομμάτι από έναν γιγάντιο υπολογιστή που βρίσκεται σε ένα μεγάλο κτίριο μακριά. Τον χρησιμοποιείς μέσω internet και πληρώνεις μόνο όσο τον χρησιμοποιείς, όπως ένα ποδήλατο που νοικιάζεις στο πάρκο.</span>
+    </p>
+  </div>
+
+  <figure class="figure">
+    <svg class="ill" viewBox="0 0 620 260" role="img" aria-label="You at home with a laptop, connected over the internet to a big Microsoft data center">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3aa0ff"/><stop offset="1" stop-color="#8b6cff"/></linearGradient>
+      </defs>
+      <!-- house -->
+      <g class="float">
+        <polygon points="40,120 110,65 180,120" fill="#8b6cff"/>
+        <rect x="55" y="120" width="110" height="90" rx="6" fill="#1d2750" stroke="#3aa0ff"/>
+        <rect x="85" y="150" width="50" height="34" rx="4" fill="#0b1020" stroke="#9aa6c8"/>
+        <text x="110" y="173" text-anchor="middle" font-size="18">💻</text>
+      </g>
+      <text x="110" y="238" text-anchor="middle" font-size="15">You / Εσύ</text>
+      <!-- internet line -->
+      <path d="M190 160 C 260 60, 360 60, 430 140" stroke="url(#g1)" stroke-width="4" fill="none" stroke-dasharray="10 8">
+        <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1s" repeatCount="indefinite"/>
+      </path>
+      <g class="float d2"><text x="310" y="80" text-anchor="middle" font-size="44">☁️</text></g>
+      <text x="310" y="115" text-anchor="middle" class="small">internet</text>
+      <!-- datacenter -->
+      <g class="float d3">
+        <rect x="440" y="70" width="140" height="140" rx="10" fill="#1d2750" stroke="#8b6cff"/>
+        <g fill="#0b1020" stroke="#3aa0ff">
+          <rect x="455" y="85" width="110" height="22" rx="4"/><rect x="455" y="115" width="110" height="22" rx="4"/>
+          <rect x="455" y="145" width="110" height="22" rx="4"/><rect x="455" y="175" width="110" height="22" rx="4"/>
+        </g>
+        <g fill="#48c78e"><circle cx="550" cy="96" r="4"/><circle cx="550" cy="126" r="4"/><circle cx="550" cy="156" r="4"/><circle cx="550" cy="186" r="4"/></g>
+      </g>
+      <text x="510" y="238" text-anchor="middle" font-size="15">Azure data center</text>
+    </svg>
+    <figcaption>
+      <span lang="en">Your laptop talks to Microsoft's giant computers over the internet. That giant building is "the cloud".</span>
+      <span lang="el">Το laptop σου μιλάει με τους γιγάντιους υπολογιστές της Microsoft μέσω internet. Αυτό το μεγάλο κτίριο είναι το «cloud».</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    <span lang="en"><b>Azure</b> is Microsoft's cloud. It has data centers all over the world. Companies use it to run websites, apps, games, databases and much more.</span>
+    <span lang="el">Το <b>Azure</b> είναι το cloud της Microsoft. Έχει data centers σε όλο τον κόσμο. Οι εταιρείες το χρησιμοποιούν για ιστοσελίδες, εφαρμογές, παιχνίδια, βάσεις δεδομένων και πολλά ακόμα.</span>
+  </p>
+
+  <!-- 2. SUBSCRIPTION + RESOURCE GROUP -->
+  <h2><span lang="en">2. Your account and your toy boxes</span><span lang="el">2. Ο λογαριασμός σου και τα κουτιά σου</span></h2>
+  <div class="eli10">
+    <div class="emoji">🧸</div>
+    <p>
+      <span lang="en">Imagine your bedroom. The <b>subscription</b> is your room: everything you own in Azure lives inside it, and the bill comes to it. A <b>resource group</b> is a toy box. You put things that belong together in the same box, like all your LEGO in one box and all your cars in another. When you're done with a project, you throw away the whole box in one go.</span>
+      <span lang="el">Φαντάσου το δωμάτιό σου. Η <b>συνδρομή</b> (subscription) είναι το δωμάτιο: ό,τι έχεις στο Azure βρίσκεται μέσα του, και εκεί έρχεται ο λογαριασμός. Ένα <b>resource group</b> είναι ένα κουτί παιχνιδιών. Βάζεις μαζί πράγματα που ταιριάζουν, όπως όλα τα LEGO σε ένα κουτί και όλα τα αυτοκινητάκια σε άλλο. Όταν τελειώσεις με ένα project, πετάς όλο το κουτί με μια κίνηση.</span>
+    </p>
+  </div>
+
+  <figure class="figure">
+    <svg class="ill" viewBox="0 0 620 270" role="img" aria-label="A subscription drawn as a room containing two resource group boxes with labels">
+      <rect x="20" y="20" width="580" height="230" rx="16" fill="none" stroke="#8b6cff" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="40" y="50" font-size="16" font-weight="700">🏠 Subscription</text>
+      <!-- box 1 -->
+      <g class="float">
+        <rect x="50" y="80" width="240" height="140" rx="12" fill="#1d2750" stroke="#3aa0ff" stroke-width="2"/>
+        <text x="70" y="108" font-size="15" font-weight="700">📦 rg-my-website</text>
+        <text x="80" y="150" font-size="28">🌐</text><text x="130" y="150" font-size="28">🗄️</text><text x="180" y="150" font-size="28">🖼️</text>
+        <rect x="70" y="175" width="110" height="26" rx="13" fill="rgba(58,160,255,.2)"/>
+        <text x="125" y="193" text-anchor="middle" font-size="12">🏷️ owner: me</text>
+      </g>
+      <!-- box 2 -->
+      <g class="float d2">
+        <rect x="330" y="80" width="240" height="140" rx="12" fill="#1d2750" stroke="#3aa0ff" stroke-width="2"/>
+        <text x="350" y="108" font-size="15" font-weight="700">📦 rg-my-game</text>
+        <text x="360" y="150" font-size="28">🎮</text><text x="410" y="150" font-size="28">💾</text>
+        <rect x="350" y="175" width="130" height="26" rx="13" fill="rgba(139,108,255,.25)"/>
+        <text x="415" y="193" text-anchor="middle" font-size="12">🏷️ project: game</text>
+      </g>
+    </svg>
+    <figcaption>
+      <span lang="en">One subscription (your room) holds resource groups (toy boxes). The little labels are called <b>tags</b>.</span>
+      <span lang="el">Μία συνδρομή (το δωμάτιο) περιέχει resource groups (κουτιά). Οι μικρές ετικέτες λέγονται <b>tags</b>.</span>
+    </figcaption>
+  </figure>
+
+  <!-- 3. BUDGET -->
+  <h2><span lang="en">3. The piggy bank alarm 🐷</span><span lang="el">3. Ο κουμπαράς με συναγερμό 🐷</span></h2>
+  <div class="eli10">
+    <div class="emoji">⏰</div>
+    <p>
+      <span lang="en">The cloud is like a taxi meter: it keeps counting while things are running. A <b>budget</b> is a piggy bank with an alarm. You say "I want to spend at most €10 this month", and Azure sends you an email when you get close, so there are no scary surprises.</span>
+      <span lang="el">Το cloud μοιάζει με ταξίμετρο: μετράει όσο τα πράγματα δουλεύουν. Το <b>budget</b> είναι ένας κουμπαράς με συναγερμό. Λες «θέλω να ξοδέψω το πολύ €10 αυτόν τον μήνα» και το Azure σου στέλνει email όταν πλησιάζεις, για να μην έχεις δυσάρεστες εκπλήξεις.</span>
+    </p>
+  </div>
+
+  <figure class="figure">
+    <svg class="ill" viewBox="0 0 620 200" role="img" aria-label="A piggy bank filling up, with an alarm at 80 percent that sends an email">
+      <g class="float"><text x="90" y="125" font-size="80" text-anchor="middle">🐷</text></g>
+      <rect x="190" y="80" width="260" height="34" rx="17" fill="#0b1020" stroke="#24305a"/>
+      <rect x="190" y="80" width="0" height="34" rx="17" fill="url(#g2)">
+        <animate attributeName="width" values="0;208;208;0" keyTimes="0;0.6;0.9;1" dur="5s" repeatCount="indefinite"/>
+      </rect>
+      <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#48c78e"/><stop offset="1" stop-color="#ffb74d"/></linearGradient></defs>
+      <line x1="398" y1="70" x2="398" y2="124" stroke="#ff7a7a" stroke-width="3"/>
+      <text x="398" y="60" text-anchor="middle" font-size="14">80% 🔔</text>
+      <text x="200" y="145" class="small">€0</text><text x="440" y="145" class="small">€10</text>
+      <g class="float d2"><text x="540" y="115" font-size="54" text-anchor="middle">📧</text></g>
+      <text x="540" y="160" text-anchor="middle" class="small">"Careful!"</text>
+    </svg>
+    <figcaption>
+      <span lang="en">When spending reaches 80% of your budget, Azure emails you.</span>
+      <span lang="el">Όταν τα έξοδα φτάσουν το 80% του budget, το Azure σου στέλνει email.</span>
+    </figcaption>
+  </figure>
+
+  <!-- 4. HANDS ON -->
+  <h2><span lang="en">4. Let's build it! 🛠️</span><span lang="el">4. Ας το φτιάξουμε! 🛠️</span></h2>
+  <p>
+    <span lang="en">You need a free Azure account (<a href="https://azure.microsoft.com/pricing/purchase-options/azure-account" target="_blank" rel="noopener">Azure free account</a>). If you're under 18, ask a parent to help with this part.</span>
+    <span lang="el">Χρειάζεσαι έναν δωρεάν λογαριασμό Azure (<a href="https://azure.microsoft.com/pricing/purchase-options/azure-account" target="_blank" rel="noopener">Azure free account</a>). Αν είσαι κάτω των 18, ζήτα από έναν γονιό να σε βοηθήσει σε αυτό το βήμα.</span>
+  </p>
+
+  <figure class="figure">
+    <svg class="ill" viewBox="0 0 620 300" role="img" aria-label="A simplified drawing of the Azure portal Create resource group screen">
+      <rect x="10" y="10" width="600" height="280" rx="12" fill="#f3f5fa"/>
+      <rect x="10" y="10" width="600" height="40" rx="12" fill="#0f6cbd"/>
+      <rect x="10" y="38" width="600" height="12" fill="#0f6cbd"/>
+      <text x="30" y="36" font-size="15" style="fill:#fff" font-weight="700">Microsoft Azure</text>
+      <rect x="200" y="20" width="220" height="22" rx="4" fill="#fff" opacity=".9"/>
+      <text x="212" y="36" font-size="12" style="fill:#555">🔍 resource groups</text>
+      <text x="30" y="82" font-size="18" style="fill:#222" font-weight="700">Create a resource group</text>
+      <text x="30" y="118" font-size="13" style="fill:#444">Subscription</text>
+      <rect x="170" y="102" width="300" height="26" rx="4" fill="#fff" stroke="#bbb"/>
+      <text x="180" y="120" font-size="13" style="fill:#222">Azure subscription 1 ▾</text>
+      <text x="30" y="158" font-size="13" style="fill:#444">Resource group</text>
+      <rect x="170" y="142" width="300" height="26" rx="4" fill="#fff" stroke="#0f6cbd" stroke-width="2"/>
+      <text x="180" y="160" font-size="13" style="fill:#222">rg-my-first-home</text>
+      <text x="30" y="198" font-size="13" style="fill:#444">Region</text>
+      <rect x="170" y="182" width="300" height="26" rx="4" fill="#fff" stroke="#bbb"/>
+      <text x="180" y="200" font-size="13" style="fill:#222">(Europe) West Europe ▾</text>
+      <rect x="30" y="240" width="140" height="32" rx="4" fill="#0f6cbd"/>
+      <text x="100" y="261" text-anchor="middle" font-size="13" style="fill:#fff" font-weight="700">Review + create</text>
+      <g class="float"><circle cx="500" cy="155" r="20" fill="#ffb74d"/><text x="500" y="161" text-anchor="middle" font-size="16" style="fill:#000" font-weight="800">2</text></g>
+      <g class="float d2"><circle cx="190" cy="256" r="16" fill="#ffb74d"/><text x="190" y="262" text-anchor="middle" font-size="14" style="fill:#000" font-weight="800">5</text></g>
+    </svg>
+    <figcaption>
+      <span lang="en">What the "Create a resource group" screen looks like (simplified drawing). The orange numbers match the steps below.</span>
+      <span lang="el">Έτσι μοιάζει η οθόνη «Create a resource group» (απλοποιημένο σχέδιο). Τα πορτοκαλί νούμερα αντιστοιχούν στα βήματα παρακάτω.</span>
+    </figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li>
+      <span lang="en">Go to <a href="https://portal.azure.com" target="_blank" rel="noopener">portal.azure.com</a>, sign in, type <b>Resource groups</b> in the search bar at the top and click <b>+ Create</b>.</span>
+      <span lang="el">Πήγαινε στο <a href="https://portal.azure.com" target="_blank" rel="noopener">portal.azure.com</a>, συνδέσου, γράψε <b>Resource groups</b> στην αναζήτηση πάνω και πάτα <b>+ Create</b>.</span>
+    </li>
+    <li>
+      <span lang="en">Give your toy box a name: <code>rg-my-first-home</code>. ("rg" just means resource group.)</span>
+      <span lang="el">Δώσε όνομα στο κουτί σου: <code>rg-my-first-home</code>. (Το «rg» σημαίνει απλά resource group.)</span>
+    </li>
+    <li>
+      <span lang="en">Pick a <b>Region</b>, which is the city where the data center is. Choose one close to you, like <b>West Europe</b> or <b>Italy North</b>.</span>
+      <span lang="el">Διάλεξε <b>Region</b>, δηλαδή την πόλη όπου βρίσκεται το data center. Προτίμησε κάτι κοντά σου, όπως <b>West Europe</b> ή <b>Italy North</b>.</span>
+    </li>
+    <li>
+      <span lang="en">Open the <b>Tags</b> tab and add a label: name <code>owner</code>, value <code>your name</code>. Now everyone knows whose box it is!</span>
+      <span lang="el">Άνοιξε την καρτέλα <b>Tags</b> και πρόσθεσε μια ετικέτα: όνομα <code>owner</code>, τιμή <code>το όνομά σου</code>. Τώρα όλοι ξέρουν σε ποιον ανήκει το κουτί!</span>
+    </li>
+    <li>
+      <span lang="en">Click <b>Review + create</b>, then <b>Create</b>. 🎉 You just built your first thing in the cloud!</span>
+      <span lang="el">Πάτα <b>Review + create</b> και μετά <b>Create</b>. 🎉 Μόλις έφτιαξες το πρώτο σου πράγμα στο cloud!</span>
+    </li>
+    <li>
+      <span lang="en">Now the piggy bank: search for <b>Cost Management</b> → <b>Budgets</b> → <b>+ Add</b>. Set the amount to <b>€10</b>, add an alert at <b>80%</b> and type your email.</span>
+      <span lang="el">Τώρα ο κουμπαράς: αναζήτησε <b>Cost Management</b> → <b>Budgets</b> → <b>+ Add</b>. Βάλε ποσό <b>€10</b>, πρόσθεσε ειδοποίηση στο <b>80%</b> και γράψε το email σου.</span>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <span lang="en">💡 <b>Good to know:</b> an empty resource group costs <b>nothing</b>. You only pay for the things you put inside it.</span>
+    <span lang="el">💡 <b>Καλό να ξέρεις:</b> ένα άδειο resource group κοστίζει <b>μηδέν</b>. Πληρώνεις μόνο για ό,τι βάλεις μέσα.</span>
+  </div>
+
+  <!-- 5. GLOSSARY -->
+  <h2><span lang="en">5. New words you learned 📖</span><span lang="el">5. Νέες λέξεις που έμαθες 📖</span></h2>
+  <div class="glossary">
+    <div><b>Cloud</b><br><span lang="en">Computers far away that you rent over the internet.</span><span lang="el">Υπολογιστές μακριά που νοικιάζεις μέσω internet.</span></div>
+    <div><b>Subscription</b><br><span lang="en">Your "room" in Azure, where the bill goes.</span><span lang="el">Το «δωμάτιό» σου στο Azure, εκεί έρχεται ο λογαριασμός.</span></div>
+    <div><b>Resource group</b><br><span lang="en">A box that keeps related things together.</span><span lang="el">Ένα κουτί που κρατάει μαζί πράγματα που ταιριάζουν.</span></div>
+    <div><b>Tag</b><br><span lang="en">A sticky label, like "owner: Maria".</span><span lang="el">Μια αυτοκόλλητη ετικέτα, π.χ. «owner: Μαρία».</span></div>
+    <div><b>Region</b><br><span lang="en">The city where your data center is.</span><span lang="el">Η πόλη όπου βρίσκεται το data center σου.</span></div>
+    <div><b>Budget</b><br><span lang="en">A spending limit that warns you by email.</span><span lang="el">Ένα όριο εξόδων που σε ειδοποιεί με email.</span></div>
+  </div>
+
+  <!-- 6. QUIZ -->
+  <h2><span lang="en">6. Quick quiz 🧠</span><span lang="el">6. Γρήγορο κουίζ 🧠</span></h2>
+  <div class="quiz" data-correct="b">
+    <p><b><span lang="en">You finished a project and want to delete everything it used. What's the easiest way?</span><span lang="el">Τελείωσες ένα project και θέλεις να σβήσεις ό,τι χρησιμοποίησε. Ποιος είναι ο πιο εύκολος τρόπος;</span></b></p>
+    <button data-a="a"><span lang="en">A) Delete each thing one by one</span><span lang="el">Α) Σβήνω ένα-ένα κάθε πράγμα</span></button>
+    <button data-a="b"><span lang="en">B) Delete its resource group (the whole box)</span><span lang="el">Β) Σβήνω το resource group του (όλο το κουτί)</span></button>
+    <button data-a="c"><span lang="en">C) Turn off my laptop</span><span lang="el">Γ) Κλείνω το laptop μου</span></button>
+    <p class="answer"></p>
+  </div>
+
+  <!-- SOURCES: official Microsoft documentation this guide is based on.
+       Write links without the language part (no /en-us/), so readers get their own language
+       and the link survives Microsoft's reorganisations. scripts/check_links.py tests them monthly. -->
+  <aside class="sources">
+    <h2>📚 <span lang="en">Sources &amp; further reading</span><span lang="el">Πηγές &amp; περισσότερη μελέτη</span></h2>
+    <p>
+      <span lang="en">This guide is based on Microsoft's official documentation and on my own experience building Azure environments for customers. Want to go deeper? Start here:</span>
+      <span lang="el">Ο οδηγός βασίζεται στην επίσημη τεκμηρίωση της Microsoft και στη δική μου εμπειρία από έργα Azure σε πελάτες. Θέλεις να μάθεις περισσότερα; Ξεκίνα από εδώ:</span>
+    </p>
+    <ul>
+      <li><span class="src-type">Article</span> <a href="https://azure.microsoft.com/resources/cloud-computing-dictionary/what-is-azure" target="_blank" rel="noopener">What is Azure?</a></li>
+      <li><span class="src-type">Training</span> <a href="https://learn.microsoft.com/training/modules/describe-cloud-compute/" target="_blank" rel="noopener">Describe cloud computing</a></li>
+      <li><span class="src-type">Docs</span> <a href="https://learn.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-portal" target="_blank" rel="noopener">Manage resource groups in the Azure portal</a></li>
+      <li><span class="src-type">Docs</span> <a href="https://learn.microsoft.com/azure/azure-resource-manager/management/tag-resources" target="_blank" rel="noopener">Use tags to organize your Azure resources</a></li>
+      <li><span class="src-type">Docs</span> <a href="https://learn.microsoft.com/azure/reliability/regions-overview" target="_blank" rel="noopener">What are Azure regions?</a></li>
+      <li><span class="src-type">Tutorial</span> <a href="https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets" target="_blank" rel="noopener">Create and manage budgets</a></li>
+      <li><span class="src-type">Learning path</span> <a href="https://learn.microsoft.com/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener">Azure Fundamentals: Describe cloud concepts</a></li>
+      <li><span class="src-type">Certification</span> <a href="https://learn.microsoft.com/credentials/certifications/azure-fundamentals/" target="_blank" rel="noopener">Microsoft Certified: Azure Fundamentals (AZ-900)</a></li>
+    </ul>
+    <p class="checked">✅ <span lang="en">Links last checked: 15 December 2026</span><span lang="el">Τελευταίος έλεγχος συνδέσμων: 15 Δεκεμβρίου 2026</span></p>
+  </aside>
+
+  <h2><span lang="en">What's next? 🚀</span><span lang="el">Τι ακολουθεί; 🚀</span></h2>
+  <p>
+    <span lang="en">In the next guide we'll put something <i>inside</i> your box: your very own website in the cloud. Follow exlab on <a href="https://www.linkedin.com/in/vangelis-rizos-43940555/" target="_blank" rel="noopener">LinkedIn</a> so you don't miss it!</span>
+    <span lang="el">Στον επόμενο οδηγό θα βάλουμε κάτι <i>μέσα</i> στο κουτί σου: τη δική σου ιστοσελίδα στο cloud. Ακολούθησε το exlab στο <a href="https://www.linkedin.com/in/vangelis-rizos-43940555/" target="_blank" rel="noopener">LinkedIn</a> για να μην το χάσεις!</span>
+  </p>
+</article>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> exlab.gr</div>
+</footer>
+
+<script>
+  // Mini quiz
+  document.querySelectorAll(".quiz").forEach(function (q) {
+    var ans = q.querySelector(".answer");
+    q.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var ok = b.getAttribute("data-a") === q.getAttribute("data-correct");
+      q.querySelectorAll("button").forEach(function (x) { x.classList.remove("right", "wrong"); });
+      b.classList.add(ok ? "right" : "wrong");
+      ans.innerHTML = ok
+        ? '<span lang="en">✅ Correct! Delete the box and everything inside goes with it.</span><span lang="el">✅ Σωστά! Σβήνεις το κουτί και φεύγουν όλα όσα έχει μέσα.</span>'
+        : '<span lang="en">❌ Not quite, try again!</span><span lang="el">❌ Όχι ακριβώς, δοκίμασε ξανά!</span>';
+    });
+  });
+</script>
+</body>
+</html>

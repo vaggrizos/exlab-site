@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>exlab — Azure & Microsoft 365 Lab</title>
+  <meta name="description" content="exlab.gr — hands-on guides, talks and community for Azure and Microsoft 365, in Greek and English.">
+  <meta property="og:title" content="exlab — Azure & Microsoft 365 Lab">
+  <meta property="og:description" content="Hands-on guides, talks and community for Azure and Microsoft 365.">
+  <meta property="og:url" content="https://exlab.gr/">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233aa0ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%238b6cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b1020%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Segoe UI,Arial%22 font-size=%2230%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22url(%23g)%22%3Eex%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/news-latest.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="assets/status.json" as="fetch" crossorigin="anonymous">
+  <script src="assets/site.js"></script>
+  <script src="assets/feeds.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#">ex<span>lab</span></a>
+    <nav>
+      <a href="#about"><span lang="en">About</span><span lang="el">Σχετικά</span></a>
+      <a href="#blog">Blog</a>
+      <a href="#news"><span lang="en">Azure News</span><span lang="el">Νέα Azure</span></a>
+      <a href="#community" class="hide-sm"><span lang="en">Community</span><span lang="el">Κοινότητα</span></a>
+      <a href="#contact" class="hide-sm"><span lang="en">Contact</span><span lang="el">Επικοινωνία</span></a>
+      <button class="lang-btn" onclick="toggleLang()" aria-label="Switch language">
+        <span lang="en">ΕΛ</span><span lang="el">EN</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Azure · Microsoft 365 · Community</div>
+      <h1>
+        <span lang="en">Learn the cloud <span class="grad">by building it.</span></span>
+        <span lang="el">Μάθε το cloud <span class="grad">χτίζοντάς το.</span></span>
+      </h1>
+      <p class="lead">
+        <span lang="en">exlab is a hands-on lab for Azure and Microsoft 365: practical guides, real-world labs, talks and a growing Greek tech community.</span>
+        <span lang="el">Το exlab είναι ένα πρακτικό εργαστήριο για Azure και Microsoft 365: οδηγοί, labs από πραγματικά σενάρια, ομιλίες και μια κοινότητα που μεγαλώνει.</span>
+      </p>
+      <div class="cta">
+        <a class="btn" href="#blog"><span lang="en">Read the blog</span><span lang="el">Διάβασε το blog</span></a>
+        <a class="btn ghost" href="#community"><span lang="en">Talks & events</span><span lang="el">Ομιλίες & events</span></a>
+      </div>
+    </div>
+
+    <div class="profile">
+      <div class="avatar-wrap"><img class="avatar" src="assets/me.jpg" alt="Vangelis Rizos" width="128" height="128" decoding="async" fetchpriority="high"></div>
+      <h3>Vangelis Rizos</h3>
+      <div class="role">
+        <b>Senior Cloud Engineer</b><br>
+        <span lang="en">Creator of exlab, a free community lab for Azure &amp; Microsoft 365 learners</span>
+        <span lang="el">Δημιουργός του exlab, ενός δωρεάν community lab για όσους μαθαίνουν Azure &amp; Microsoft 365</span>
+        <br>📍 <span lang="en">Athens, Greece</span><span lang="el">Αθήνα, Ελλάδα</span>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/vangelis-rizos-43940555/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/your-github" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://learn.microsoft.com/en-us/users/your-learn-profile" target="_blank" rel="noopener">MS Learn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="alt" id="about">
+  <div class="wrap">
+    <h2 class="reveal"><span lang="en">About me</span><span lang="el">Λίγα λόγια για μένα</span></h2>
+    <div class="about-grid">
+      <div>
+        <p class="bio reveal">
+          <span lang="en">I'm Vangelis, a Senior Cloud Engineer based in Athens. I started in IT in 2007 on a technical support desk and moved through hands-on IT administration and IT management. I started working with the cloud in 2019 and went full-time on the Microsoft cloud in 2021. Today I design and run Azure and Microsoft 365 environments for organizations across Greece.</span>
+          <span lang="el">Είμαι ο Βαγγέλης, Senior Cloud Engineer στην Αθήνα. Ξεκίνησα στην πληροφορική το 2007 από την τεχνική υποστήριξη, πέρασα από τη διαχείριση συστημάτων και το IT management. Δουλεύω με το cloud από το 2019 και από το 2021 ασχολούμαι αποκλειστικά με το Microsoft cloud. Σήμερα σχεδιάζω και υποστηρίζω περιβάλλοντα Azure και Microsoft 365 για οργανισμούς σε όλη την Ελλάδα.</span>
+        </p>
+        <p class="bio reveal">
+          <span lang="en">I hold an MSc in Computer &amp; Network Security from the Open University of Cyprus, so security is part of everything I build. exlab is where I share what I learn on real projects, in Greek and English.</span>
+          <span lang="el">Έχω μεταπτυχιακό στην Ασφάλεια Υπολογιστών &amp; Δικτύων από το Ανοικτό Πανεπιστήμιο Κύπρου, οπότε η ασφάλεια είναι μέρος κάθε λύσης. Στο exlab μοιράζομαι ό,τι μαθαίνω σε πραγματικά projects, στα ελληνικά και στα αγγλικά.</span>
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><b id="stat-it" data-count="19" data-suffix="+">19+</b><span lang="en">Years in IT</span><span lang="el">Χρόνια στο IT</span></div>
+        <div class="stat reveal"><b data-count="7" data-suffix="+">7+</b><span lang="en">Years in cloud</span><span lang="el">Χρόνια στο cloud</span></div>
+        <div class="stat reveal"><b id="stat-certs" data-count="10">10</b><span lang="en">Microsoft certifications</span><span lang="el">Πιστοποιήσεις Microsoft</span></div>
+        <div class="stat reveal"><b>MSc</b><span lang="en">Network Security</span><span lang="el">Ασφάλεια Δικτύων</span></div>
+      </div>
+    </div>
+
+    <h3 class="mini-h reveal"><span lang="en">What I work on</span><span lang="el">Με τι ασχολούμαι</span></h3>
+    <div class="grid c3">
+      <div class="card reveal" style="--d:90ms">
+        <div class="icon">☁️</div>
+        <span class="tag">Azure</span>
+        <h3><span lang="en">Azure Infrastructure</span><span lang="el">Υποδομές Azure</span></h3>
+        <p>
+          <span lang="en">Solution architecture, networking, hybrid with Windows Server, landing zones and Infrastructure as Code.</span>
+          <span lang="el">Αρχιτεκτονική λύσεων, δικτύωση, υβριδικά περιβάλλοντα με Windows Server, landing zones και Infrastructure as Code.</span>
+        </p>
+      </div>
+      <div class="card reveal" style="--d:180ms">
+        <div class="icon">🖥️</div>
+        <span class="tag">Azure Virtual Desktop</span>
+        <h3><span lang="en">Virtual Desktop & End User</span><span lang="el">Virtual Desktop & End User</span></h3>
+        <p>
+          <span lang="en">Designing and running Azure Virtual Desktop: host pools, FSLogix, images, scaling and cost control.</span>
+          <span lang="el">Σχεδιασμός και λειτουργία Azure Virtual Desktop: host pools, FSLogix, images, scaling και έλεγχος κόστους.</span>
+        </p>
+      </div>
+      <div class="card reveal" style="--d:0ms">
+        <div class="icon">🛡️</div>
+        <span class="tag m365">Microsoft 365</span>
+        <h3><span lang="en">Microsoft 365 & Security</span><span lang="el">Microsoft 365 & Ασφάλεια</span></h3>
+        <p>
+          <span lang="en">Entra ID, Intune, Teams, Conditional Access and phishing-resistant MFA, plus getting tenants ready for Copilot.</span>
+          <span lang="el">Entra ID, Intune, Teams, Conditional Access, phishing-resistant MFA και προετοιμασία tenants για το Copilot.</span>
+        </p>
+      </div>
+    </div>
+
+    <h3 class="mini-h reveal"><span lang="en">Microsoft certifications</span><span lang="el">Πιστοποιήσεις Microsoft</span></h3>
+    <!-- Certifications and career path below are generated from data/linkedin/ by scripts/update_profile.py: edit LinkedIn, not this HTML -->
+    <ul class="certs reveal">
+      <!-- linkedin:certs -->
+      <li><b>Azure Solutions Architect Expert</b><span>2023</span></li>
+      <li><b>Azure Virtual Desktop Specialty</b><span>2024</span></li>
+      <li><b>Azure AI Engineer Associate</b><span>2024</span></li>
+      <li><b>Windows Server Hybrid Administrator Associate</b><span>2023</span></li>
+      <li><b>Teams Administrator Associate</b><span>2023</span></li>
+      <li><b>Azure Network Engineer Associate</b><span>2022</span></li>
+      <li><b>Azure Administrator Associate</b><span>2022</span></li>
+      <li><b>MS-101: Microsoft 365 Mobility and Security</b><span>2021</span></li>
+      <li><b>Security, Compliance, and Identity Fundamentals</b><span>2022</span></li>
+      <li><b>Azure Fundamentals</b><span>2022</span></li>
+      <!-- /linkedin:certs -->
+    </ul>
+
+    <h3 class="mini-h reveal"><span lang="en">Career path</span><span lang="el">Επαγγελματική πορεία</span></h3>
+    <div class="timeline career">
+      <!-- linkedin:career -->
+      <div class="item reveal current"><div class="date"><span lang="en">Feb 2024</span><span lang="el">Φεβ 2024</span> – <span lang="en">today</span><span lang="el">σήμερα</span> · <span lang="en">2 yrs 11 mos</span><span lang="el">2 έτη 11 μήνες</span></div><h3>Senior Cloud Engineer</h3><p>Infinitum S.A.</p></div>
+      <div class="item reveal"><div class="date"><span lang="en">Mar 2023</span><span lang="el">Μαρ 2023</span> – <span lang="en">Feb 2024</span><span lang="el">Φεβ 2024</span> · <span lang="en">1 yr</span><span lang="el">1 έτος</span></div><h3>Cloud Engineer</h3><p>Byte Computer S.A.</p></div>
+      <div class="item reveal"><div class="date"><span lang="en">Feb 2021</span><span lang="el">Φεβ 2021</span> – <span lang="en">Apr 2023</span><span lang="el">Απρ 2023</span> · <span lang="en">2 yrs 3 mos</span><span lang="el">2 έτη 3 μήνες</span></div><h3>Cloud Engineer</h3><p>Info Quest Technologies</p></div>
+      <div class="item reveal"><div class="date"><span lang="en">Mar 2019</span><span lang="el">Μαρ 2019</span> – <span lang="en">Feb 2021</span><span lang="el">Φεβ 2021</span> · <span lang="en">2 yrs</span><span lang="el">2 έτη</span></div><h3>IT Administrator</h3><p>Geniki Taxydromiki Courier</p></div>
+      <div class="item reveal"><div class="date"><span lang="en">Apr 2017</span><span lang="el">Απρ 2017</span> – <span lang="en">Mar 2019</span><span lang="el">Μαρ 2019</span> · <span lang="en">2 yrs</span><span lang="el">2 έτη</span></div><h3>IT Manager / IT Admin</h3><p>Group Pazaropoulos S.A</p></div>
+      <div class="item reveal"><div class="date"><span lang="en">Feb 2008</span><span lang="el">Φεβ 2008</span> – <span lang="en">May 2017</span><span lang="el">Μαΐ 2017</span> · <span lang="en">9 yrs 4 mos</span><span lang="el">9 έτη 4 μήνες</span></div><h3>Senior Information Technology Technician</h3><p>Cosmodata Ltd</p></div>
+      <div class="item reveal"><div class="date"><span lang="en">Oct 2007</span><span lang="el">Οκτ 2007</span> – <span lang="en">Jan 2008</span><span lang="el">Ιαν 2008</span> · <span lang="en">4 mos</span><span lang="el">4 μήνες</span></div><h3>IT Developer</h3><p>Teleperformance</p></div>
+      <div class="item reveal"><div class="date"><span lang="en">Mar 2007</span><span lang="el">Μαρ 2007</span> – <span lang="en">Oct 2007</span><span lang="el">Οκτ 2007</span> · <span lang="en">8 mos</span><span lang="el">8 μήνες</span></div><h3>Tellas Technical Calling Center</h3><p>Tellas</p></div>
+      <!-- /linkedin:career -->
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="wrap">
+    <h2 class="reveal"><span lang="en">Latest from exlab</span><span lang="el">Τελευταία από το exlab</span></h2>
+    <p class="sub">
+      <span lang="en">Beginner-friendly, step-by-step guides with pictures. If you're new to the cloud, start here. New post every two weeks.</span>
+      <span lang="el">Οδηγοί βήμα-βήμα με εικόνες, φτιαγμένοι για αρχάριους. Αν είσαι καινούριος στο cloud, ξεκίνα από εδώ. Νέο άρθρο κάθε δύο εβδομάδες.</span>
+    </p>
+    <div class="grid c3">
+      <a class="card reveal" href="blog/what-is-azure.html" style="--d:90ms">
+        <span class="tag">Azure</span>
+        <div class="icon">🏠</div>
+        <h3><span lang="en">What is Azure? Build your first cloud "home"</span><span lang="el">Τι είναι το Azure; Φτιάξε το πρώτο σου «σπίτι» στο cloud</span></h3>
+        <p><span lang="en">Explained so simply a 10-year-old gets it, with pictures. Zero experience needed.</span><span lang="el">Τόσο απλά που το καταλαβαίνει και ένα παιδί 10 χρονών, με εικόνες. Χωρίς καμία εμπειρία.</span></p>
+        <div class="meta"><span class="level">Beginner</span> · Dec 2026 · 6 min</div>
+      </a>
+      <div class="card reveal soon" style="--d:180ms">
+        <span class="soon-badge"><span lang="en">Coming soon</span><span lang="el">Σύντομα</span></span>
+        <div class="icon">🔐</div>
+        <span class="tag m365">Entra ID</span>
+        <h3><span lang="en">Conditional Access baseline: a Zero Trust approach</span><span lang="el">Conditional Access baseline: η προσέγγιση Zero Trust</span></h3>
+        <p><span lang="en">The full set of Zero Trust Conditional Access policies, built on "never trust, always verify": phishing-resistant MFA, blocking legacy sign-in, protecting admins, compliant devices, sign-in and user risk, app protection and session controls, plus break-glass accounts and safe report-only rollout.</span><span lang="el">Όλες οι πολιτικές Conditional Access του Zero Trust, με βάση το «ποτέ μην εμπιστεύεσαι, πάντα επαλήθευε»: phishing-resistant MFA, μπλοκάρισμα legacy sign-in, προστασία admins, compliant συσκευές, sign-in και user risk, app protection και session controls, μαζί με break-glass λογαριασμούς και ασφαλή εφαρμογή σε report-only.</span></p>
+        <div class="meta">Jan 2027</div>
+      </div>
+      <div class="card reveal soon" style="--d:0ms">
+        <span class="soon-badge"><span lang="en">Coming soon</span><span lang="el">Σύντομα</span></span>
+        <div class="icon">🤖</div>
+        <span class="tag m365">Copilot</span>
+        <h3><span lang="en">Preparing a tenant for Copilot</span><span lang="el">Προετοιμασία tenant για το Copilot</span></h3>
+        <p><span lang="en">Permissions, oversharing and data hygiene before you switch it on.</span><span lang="el">Δικαιώματα, oversharing και καθαρισμός δεδομένων πριν το ενεργοποιήσεις.</span></p>
+        <div class="meta">Jan 2027</div>
+      </div>
+      <div class="card reveal soon" style="--d:90ms">
+        <span class="soon-badge"><span lang="en">Coming soon</span><span lang="el">Σύντομα</span></span>
+        <div class="icon">🌍</div>
+        <span class="tag">Azure</span> <span class="tag">Terraform</span>
+        <h3><span lang="en">Azure landing zones with Terraform: from start to finish</span><span lang="el">Azure landing zones με Terraform: από την αρχή ως το τέλος</span></h3>
+        <p><span lang="en">A full real-world scenario: a multi-region hub-and-spoke network, management groups, policies, firewall and peering, built step by step with Terraform.</span><span lang="el">Ένα πλήρες, ρεαλιστικό σενάριο: multi-region hub-and-spoke δίκτυο, management groups, policies, firewall και peering, χτισμένα βήμα-βήμα με Terraform.</span></p>
+        <div class="meta">Feb 2027 · <span lang="en">Series</span><span lang="el">Σειρά άρθρων</span></div>
+      </div>
+      <div class="card reveal soon" style="--d:180ms">
+        <span class="soon-badge"><span lang="en">Coming soon</span><span lang="el">Σύντομα</span></span>
+        <div class="icon">💪</div>
+        <span class="tag">Azure</span> <span class="tag">Bicep</span>
+        <h3><span lang="en">Azure landing zones with Bicep: from start to finish</span><span lang="el">Azure landing zones με Bicep: από την αρχή ως το τέλος</span></h3>
+        <p><span lang="en">The same multi-region hub-and-spoke scenario built with Bicep, Microsoft's own language, so you can compare the two and choose.</span><span lang="el">Το ίδιο multi-region hub-and-spoke σενάριο με Bicep, τη γλώσσα της Microsoft, για να συγκρίνεις τα δύο και να διαλέξεις.</span></p>
+        <div class="meta">Mar 2027 · <span lang="en">Series</span><span lang="el">Σειρά άρθρων</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AZURE NEWS (filled from assets/news.json, refreshed daily) -->
+<section class="alt" id="news">
+  <div class="wrap">
+    <div class="news-head">
+      <div>
+        <h2 class="reveal"><span lang="en">Azure News</span><span lang="el">Νέα από το Azure</span></h2>
+        <p class="sub">
+          <span lang="en">Is Azure or Microsoft 365 down right now? Plus the latest outages and announcements.</span>
+          <span lang="el">Έχει πρόβλημα το Azure ή το Microsoft 365 τώρα; Μαζί με τις πρόσφατες διακοπές και ανακοινώσεις.</span>
+        </p>
+      </div>
+      <div class="meta"><span class="live-dot"></span><span data-news-updated></span></div>
+    </div>
+    <div id="status" data-status="compact"></div>
+    <h3 class="mini-h reveal"><span lang="en">📢 Latest announcements</span><span lang="el">📢 Τελευταίες ανακοινώσεις</span></h3>
+    <div class="news-grid" data-news data-limit="3" data-news-src="news-latest.json"></div>
+    <div class="see-all"><a class="btn ghost" href="news.html"><span lang="en">All news &amp; outages →</span><span lang="el">Όλα τα νέα &amp; οι διακοπές →</span></a></div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="wrap">
+    <h2 class="reveal"><span lang="en">Talks & Community</span><span lang="el">Ομιλίες & Κοινότητα</span></h2>
+    <p class="sub">
+      <span lang="en">Sessions, workshops and meetups. Want me at your event? Get in touch.</span>
+      <span lang="el">Ομιλίες, workshops και meetups. Θέλεις να μιλήσω στο event σου; Επικοινώνησε μαζί μου.</span>
+    </p>
+    <!-- Keep this list updated: it doubles as your MVP contribution log -->
+    <div class="timeline">
+      <div class="item reveal">
+        <div class="date">Jan 2027 · <span lang="en">Planned</span><span lang="el">Προγραμματισμένο</span></div>
+        <h3><span lang="en">Conditional Access baseline: a Zero Trust approach</span><span lang="el">Conditional Access baseline: η προσέγγιση Zero Trust</span></h3>
+        <p><span lang="en">Step-by-step guide on exlab</span><span lang="el">Οδηγός βήμα-βήμα στο exlab</span></p>
+      </div>
+      <div class="item reveal">
+        <div class="date">Jan 2027 · <span lang="en">Planned</span><span lang="el">Προγραμματισμένο</span></div>
+        <h3><span lang="en">Preparing a tenant for Copilot</span><span lang="el">Προετοιμασία tenant για το Copilot</span></h3>
+        <p><span lang="en">Step-by-step guide on exlab</span><span lang="el">Οδηγός βήμα-βήμα στο exlab</span></p>
+      </div>
+      <div class="item reveal">
+        <div class="date">Feb 2027 · <span lang="en">Planned</span><span lang="el">Προγραμματισμένο</span></div>
+        <h3><span lang="en">Azure landing zones with Terraform: from start to finish</span><span lang="el">Azure landing zones με Terraform: από την αρχή ως το τέλος</span></h3>
+        <p><span lang="en">Guide series on exlab, with code on GitHub</span><span lang="el">Σειρά οδηγών στο exlab, με κώδικα στο GitHub</span></p>
+      </div>
+      <div class="item reveal">
+        <div class="date">Mar 2027 · <span lang="en">Planned</span><span lang="el">Προγραμματισμένο</span></div>
+        <h3><span lang="en">Azure landing zones with Bicep: from start to finish</span><span lang="el">Azure landing zones με Bicep: από την αρχή ως το τέλος</span></h3>
+        <p><span lang="en">Guide series on exlab, with code on GitHub</span><span lang="el">Σειρά οδηγών στο exlab, με κώδικα στο GitHub</span></p>
+      </div>
+      <div class="item reveal">
+        <div class="date">2026</div>
+        <h3><span lang="en">exlab.gr launched</span><span lang="el">Ξεκίνησε το exlab.gr</span></h3>
+        <p><span lang="en">The lab opens its doors.</span><span lang="el">Το lab ανοίγει τις πόρτες του.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap" style="text-align:center">
+    <h2 class="reveal"><span lang="en">Let's talk</span><span lang="el">Ας μιλήσουμε</span></h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">
+      <span lang="en">Speaking invitations, collaborations or a question about Azure / M365? Send me a message.</span>
+      <span lang="el">Πρόσκληση για ομιλία, συνεργασία ή ερώτηση για Azure / M365; Στείλε μου μήνυμα.</span>
+    </p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn" href="mailto:hello@exlab.gr">hello@exlab.gr</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/vangelis-rizos-43940555/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © <span id="year">2026</span> exlab.gr
+    <div class="disclaimer">
+      <span lang="en">exlab is an independent community project and is not affiliated with or endorsed by Microsoft. Microsoft, Azure and Microsoft 365 are trademarks of the Microsoft group of companies.</span>
+      <span lang="el">Το exlab είναι ανεξάρτητο community project και δεν συνδέεται ούτε υποστηρίζεται από τη Microsoft. Τα Microsoft, Azure και Microsoft 365 είναι εμπορικά σήματα του ομίλου Microsoft.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

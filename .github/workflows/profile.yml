@@ -1,0 +1,45 @@
+name: Update profile from LinkedIn
+
+# Runs when you upload new Positions.csv / Certifications.csv to data/linkedin/
+# (from LinkedIn → Settings → Data privacy → Get a copy of your data).
+on:
+  push:
+    paths:
+      - "data/linkedin/*.csv"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 1 * *"   # 1st of the month: refreshes "years in IT" and the job durations
+
+permissions:
+  contents: write
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild career path and certifications
+        run: python scripts/update_profile.py
+      - name: Commit if the page changed
+        id: commit
+        run: |
+          git config user.name "exlab-bot"
+          git config user.email "exlab-bot@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Update profile from LinkedIn data"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # Publish the new data to the live site (only when something changed).
+  deploy:
+    needs: profile
+    if: needs.profile.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
