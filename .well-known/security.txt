@@ -1,0 +1,6 @@
+# Found a security problem on exlab.gr? Thank you! Please report it privately here:
+Contact: https://github.com/vaggrizos/exlab-site/security/advisories/new
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en, el
+Canonical: https://exlab.gr/.well-known/security.txt
+Policy: https://github.com/vaggrizos/exlab-site/security/policy

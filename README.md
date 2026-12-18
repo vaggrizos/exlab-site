@@ -27,7 +27,9 @@ A bilingual (EN / EL) site for Azure and Microsoft 365. Plain HTML and CSS: no b
 | `scripts/check_links.py` | Finds broken links and links that quietly moved |
 | `.github/workflows/links.yml` | Runs the link check monthly and opens a GitHub issue if needed |
 | `assets/style.css` | All styling |
-| `CNAME` | Tells GitHub Pages the domain is `exlab.gr` |
+| `CNAME` | Tells GitHub Pages the domain is `exlab.gr` (not used on Azure) |
+| `.well-known/security.txt`, `SECURITY.md` | How to report a security problem privately |
+| `.github/dependabot.yml` | Weekly update PRs for the GitHub Actions used by the workflows |
 
 ## Personalise first
 

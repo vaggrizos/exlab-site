@@ -40,7 +40,7 @@ jobs:
           ref: main
       - name: Keep only the public website files
         # scripts/, data/ and the README live in the repo but are not part of the site.
-        run: rm -rf .git .github scripts data README.md CNAME .gitignore
+        run: rm -rf .git .github scripts data README.md SECURITY.md CNAME .gitignore
       - name: Upload to Azure Static Web Apps
         uses: Azure/static-web-apps-deploy@v1
         with:
